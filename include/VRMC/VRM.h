@@ -134,6 +134,30 @@ struct BlendshapeGroup {
   bool isBinary{};
 };
 
+const char* GetPresetNameString(BlendshapeGroup::PresetName inPresetName) {
+  switch (inPresetName) {
+      case BlendshapeGroup::PresetName::Unknown:    return "Unknown";
+      case BlendshapeGroup::PresetName::Neutral:    return "Neutral";
+      case BlendshapeGroup::PresetName::A:          return "A";
+      case BlendshapeGroup::PresetName::I:          return "I";
+      case BlendshapeGroup::PresetName::U:          return "U";
+      case BlendshapeGroup::PresetName::E:          return "E";
+      case BlendshapeGroup::PresetName::O:          return "O";
+      case BlendshapeGroup::PresetName::Blink:      return "Blink";
+      case BlendshapeGroup::PresetName::Joy:        return "Joy";
+      case BlendshapeGroup::PresetName::Angry:      return "Angry";
+      case BlendshapeGroup::PresetName::Sorrow:     return "Sorrow";
+      case BlendshapeGroup::PresetName::Fun:        return "Fun";
+      case BlendshapeGroup::PresetName::Lookup:     return "Lookup";
+      case BlendshapeGroup::PresetName::Lookdown:   return "Lookdown";
+      case BlendshapeGroup::PresetName::Lookleft:   return "Lookleft";
+      case BlendshapeGroup::PresetName::Lookright:  return "Lookright";
+      case BlendshapeGroup::PresetName::Blink_l:    return "Blink_l";
+      case BlendshapeGroup::PresetName::Blink_r:    return "Blink_r";
+      default: return "Unknown";
+    }
+}
+
 struct Blendshape {
   std::vector<BlendshapeGroup> blendShapeGroups{};
 };
@@ -1329,8 +1353,8 @@ struct HumanBones {
   HumanBone rightUpperArm{};
   HumanBone rightLowerArm{};
   HumanBone rightHand{};
+  HumanBone leftThumbMetacarpal{};
   HumanBone leftThumbProximal{};
-  HumanBone leftThumbIntermediate{};
   HumanBone leftThumbDistal{};
   HumanBone leftIndexProximal{};
   HumanBone leftIndexIntermediate{};
@@ -1344,8 +1368,8 @@ struct HumanBones {
   HumanBone leftLittleProximal{};
   HumanBone leftLittleIntermediate{};
   HumanBone leftLittleDistal{};
+  HumanBone rightThumbMetacarpal{};
   HumanBone rightThumbProximal{};
-  HumanBone rightThumbIntermediate{};
   HumanBone rightThumbDistal{};
   HumanBone rightIndexProximal{};
   HumanBone rightIndexIntermediate{};
@@ -1360,6 +1384,126 @@ struct HumanBones {
   HumanBone rightLittleIntermediate{};
   HumanBone rightLittleDistal{};
 };
+
+inline std::map<const std::string, HumanBone> get_bone_mapping(HumanBones humanbones) {
+  std::map<const std::string, HumanBone> mapping;
+  if (humanbones.hips.node != 0U) mapping["Hips"] = humanbones.hips;
+  if (humanbones.spine.node != 0U) mapping["Spine"] = humanbones.spine;
+  if (humanbones.chest.node != 0U) mapping["Chest"] = humanbones.chest;
+  if (humanbones.upperChest.node != 0U) mapping["UpperChest"] = humanbones.upperChest;
+  if (humanbones.neck.node != 0U) mapping["Neck"] = humanbones.neck;
+  if (humanbones.head.node != 0U) mapping["Head"] = humanbones.head;
+  if (humanbones.leftEye.node != 0U) mapping["LeftEye"] = humanbones.leftEye;
+  if (humanbones.rightEye.node != 0U) mapping["RightEye"] = humanbones.rightEye;
+  if (humanbones.jaw.node != 0U) mapping["Jaw"] = humanbones.jaw;
+  if (humanbones.leftUpperLeg.node != 0U) mapping["LeftUpperLeg"] = humanbones.leftUpperLeg;
+  if (humanbones.leftLowerLeg.node != 0U) mapping["LeftLowerLeg"] = humanbones.leftLowerLeg;
+  if (humanbones.leftFoot.node != 0U) mapping["LeftFoot"] = humanbones.leftFoot;
+  if (humanbones.leftToes.node != 0U) mapping["LeftToes"] = humanbones.leftToes;
+  if (humanbones.rightUpperLeg.node != 0U) mapping["RightUpperLeg"] = humanbones.rightUpperLeg;
+  if (humanbones.rightLowerLeg.node != 0U) mapping["RightLowerLeg"] = humanbones.rightLowerLeg;
+  if (humanbones.rightFoot.node != 0U) mapping["RightFoot"] = humanbones.rightFoot;
+  if (humanbones.rightToes.node != 0U) mapping["RightToes"] = humanbones.rightToes;
+  if (humanbones.leftShoulder.node != 0U) mapping["LeftShoulder"] = humanbones.leftShoulder;
+  if (humanbones.leftUpperArm.node != 0U) mapping["LeftUpperArm"] = humanbones.leftUpperArm;
+  if (humanbones.leftLowerArm.node != 0U) mapping["LeftLowerArm"] = humanbones.leftLowerArm;
+  if (humanbones.leftHand.node != 0U) mapping["LeftHand"] = humanbones.leftHand;
+  if (humanbones.rightShoulder.node != 0U) mapping["RightShoulder"] = humanbones.rightShoulder;
+  if (humanbones.rightUpperArm.node != 0U) mapping["RightUpperArm"] = humanbones.rightUpperArm;
+  if (humanbones.rightLowerArm.node != 0U) mapping["RightLowerArm"] = humanbones.rightLowerArm;
+  if (humanbones.rightHand.node != 0U) mapping["RightHand"] = humanbones.rightHand;
+  if (humanbones.leftThumbMetacarpal.node != 0U) mapping["LeftThumbMetacarpal"] = humanbones.leftThumbMetacarpal;
+  if (humanbones.leftThumbProximal.node != 0U) mapping["LeftThumbProximal"] = humanbones.leftThumbProximal;
+  if (humanbones.leftThumbDistal.node != 0U) mapping["LeftThumbDistal"] = humanbones.leftThumbDistal;
+  if (humanbones.leftIndexProximal.node != 0U) mapping["LeftIndexProximal"] = humanbones.leftIndexProximal;
+  if (humanbones.leftIndexIntermediate.node != 0U) mapping["LeftIndexIntermediate"] = humanbones.leftIndexIntermediate;
+  if (humanbones.leftIndexDistal.node != 0U) mapping["LeftIndexDistal"] = humanbones.leftIndexDistal;
+  if (humanbones.leftMiddleProximal.node != 0U) mapping["LeftMiddleProximal"] = humanbones.leftMiddleProximal;
+  if (humanbones.leftMiddleIntermediate.node != 0U) mapping["LeftMiddleIntermediate"] = humanbones.leftMiddleIntermediate;
+  if (humanbones.leftMiddleDistal.node != 0U) mapping["LeftMiddleDistal"] = humanbones.leftMiddleDistal;
+  if (humanbones.leftRingProximal.node != 0U) mapping["LeftRingProximal"] = humanbones.leftRingProximal;
+  if (humanbones.leftRingIntermediate.node != 0U) mapping["LeftRingIntermediate"] = humanbones.leftRingIntermediate;
+  if (humanbones.leftRingDistal.node != 0U) mapping["LeftRingDistal"] = humanbones.leftRingDistal;
+  if (humanbones.leftLittleProximal.node != 0U) mapping["LeftLittleProximal"] = humanbones.leftLittleProximal;
+  if (humanbones.leftLittleIntermediate.node != 0U) mapping["LeftLittleIntermediate"] = humanbones.leftLittleIntermediate;
+  if (humanbones.leftLittleDistal.node != 0U) mapping["LeftLittleDistal"] = humanbones.leftLittleDistal;
+  if (humanbones.rightThumbMetacarpal.node != 0U) mapping["RightThumbMetacarpal"] = humanbones.rightThumbMetacarpal;
+  if (humanbones.rightThumbProximal.node != 0U) mapping["RightThumbProximal"] = humanbones.rightThumbProximal;
+  if (humanbones.rightThumbDistal.node != 0U) mapping["RightThumbDistal"] = humanbones.rightThumbDistal;
+  if (humanbones.rightIndexProximal.node != 0U) mapping["RightIndexProximal"] = humanbones.rightIndexProximal;
+  if (humanbones.rightIndexIntermediate.node != 0U) mapping["RightIndexIntermediate"] = humanbones.rightIndexIntermediate;
+  if (humanbones.rightIndexDistal.node != 0U) mapping["RightIndexDistal"] = humanbones.rightIndexDistal;
+  if (humanbones.rightMiddleProximal.node != 0U) mapping["RightMiddleProximal"] = humanbones.rightMiddleProximal;
+  if (humanbones.rightMiddleIntermediate.node != 0U) mapping["RightMiddleIntermediate"] = humanbones.rightMiddleIntermediate;
+  if (humanbones.rightMiddleDistal.node != 0U) mapping["RightMiddleDistal"] = humanbones.rightMiddleDistal;
+  if (humanbones.rightRingProximal.node != 0U) mapping["RightRingProximal"] = humanbones.rightRingProximal;
+  if (humanbones.rightRingIntermediate.node != 0U) mapping["RightRingIntermediate"] = humanbones.rightRingIntermediate;
+  if (humanbones.rightRingDistal.node != 0U) mapping["RightRingDistal"] = humanbones.rightRingDistal;
+  if (humanbones.rightLittleProximal.node != 0U) mapping["RightLittleProximal"] = humanbones.rightLittleProximal;
+  if (humanbones.rightLittleIntermediate.node != 0U) mapping["RightLittleIntermediate"] = humanbones.rightLittleIntermediate;
+  if (humanbones.rightLittleDistal.node != 0U) mapping["RightLittleDistal"] = humanbones.rightLittleDistal;
+  return mapping;
+}
+
+inline std::map<const std::string, HumanBone*> get_bone_mapping_for_write(HumanBones& humanbones) {
+  std::map<const std::string, HumanBone*> mapping;
+  mapping["Hips"] = &humanbones.hips;
+  mapping["Spine"] = &humanbones.spine;
+  mapping["Chest"] = &humanbones.chest;
+  mapping["UpperChest"] = &humanbones.upperChest;
+  mapping["Neck"] = &humanbones.neck;
+  mapping["Head"] = &humanbones.head;
+  mapping["LeftEye"] = &humanbones.leftEye;
+  mapping["RightEye"] = &humanbones.rightEye;
+  mapping["Jaw"] = &humanbones.jaw;
+  mapping["LeftUpperLeg"] = &humanbones.leftUpperLeg;
+  mapping["LeftLowerLeg"] = &humanbones.leftLowerLeg;
+  mapping["LeftFoot"] = &humanbones.leftFoot;
+  mapping["LeftToes"] = &humanbones.leftToes;
+  mapping["RightUpperLeg"] = &humanbones.rightUpperLeg;
+  mapping["RightLowerLeg"] = &humanbones.rightLowerLeg;
+  mapping["RightFoot"] = &humanbones.rightFoot;
+  mapping["RightToes"] = &humanbones.rightToes;
+  mapping["LeftShoulder"] = &humanbones.leftShoulder;
+  mapping["LeftUpperArm"] = &humanbones.leftUpperArm;
+  mapping["LeftLowerArm"] = &humanbones.leftLowerArm;
+  mapping["LeftHand"] = &humanbones.leftHand;
+  mapping["RightShoulder"] = &humanbones.rightShoulder;
+  mapping["RightUpperArm"] = &humanbones.rightUpperArm;
+  mapping["RightLowerArm"] = &humanbones.rightLowerArm;
+  mapping["RightHand"] = &humanbones.rightHand;
+  mapping["LeftThumbMetacarpal"] = &humanbones.leftThumbMetacarpal;
+  mapping["LeftThumbProximal"] = &humanbones.leftThumbProximal;
+  mapping["LeftThumbDistal"] = &humanbones.leftThumbDistal;
+  mapping["LeftIndexProximal"] = &humanbones.leftIndexProximal;
+  mapping["LeftIndexIntermediate"] = &humanbones.leftIndexIntermediate;
+  mapping["LeftIndexDistal"] = &humanbones.leftIndexDistal;
+  mapping["LeftMiddleProximal"] = &humanbones.leftMiddleProximal;
+  mapping["LeftMiddleIntermediate"] = &humanbones.leftMiddleIntermediate;
+  mapping["LeftMiddleDistal"] = &humanbones.leftMiddleDistal;
+  mapping["LeftRingProximal"] = &humanbones.leftRingProximal;
+  mapping["LeftRingIntermediate"] = &humanbones.leftRingIntermediate;
+  mapping["LeftRingDistal"] = &humanbones.leftRingDistal;
+  mapping["LeftLittleProximal"] = &humanbones.leftLittleProximal;
+  mapping["LeftLittleIntermediate"] = &humanbones.leftLittleIntermediate;
+  mapping["LeftLittleDistal"] = &humanbones.leftLittleDistal;
+  mapping["RightThumbMetacarpal"] = &humanbones.rightThumbMetacarpal;
+  mapping["RightThumbProximal"] = &humanbones.rightThumbProximal;
+  mapping["RightThumbDistal"] = &humanbones.rightThumbDistal;
+  mapping["RightIndexProximal"] = &humanbones.rightIndexProximal;
+  mapping["RightIndexIntermediate"] = &humanbones.rightIndexIntermediate;
+  mapping["RightIndexDistal"] = &humanbones.rightIndexDistal;
+  mapping["RightMiddleProximal"] = &humanbones.rightMiddleProximal;
+  mapping["RightMiddleIntermediate"] = &humanbones.rightMiddleIntermediate;
+  mapping["RightMiddleDistal"] = &humanbones.rightMiddleDistal;
+  mapping["RightRingProximal"] = &humanbones.rightRingProximal;
+  mapping["RightRingIntermediate"] = &humanbones.rightRingIntermediate;
+  mapping["RightRingDistal"] = &humanbones.rightRingDistal;
+  mapping["RightLittleProximal"] = &humanbones.rightLittleProximal;
+  mapping["RightLittleIntermediate"] = &humanbones.rightLittleIntermediate;
+  mapping["RightLittleDistal"] = &humanbones.rightLittleDistal;
+  return mapping;
+}
 
 struct Constraint {
   RollConstraint roll{};
@@ -1479,6 +1623,14 @@ struct Vrm {
   LookAt lookAt{};
   Expressions expressions{};
 };
+
+struct Vrma {
+  std::string specVersion;
+  Humanoid humanoid{};
+  LookAt lookAt{};
+  Expressions expressions{};
+};
+
 inline void from_json(nlohmann::json const &json,
                       MaterialColorBind::MaterialColorType &out_value) {
   std::string type = json.get<std::string>();
@@ -1940,70 +2092,125 @@ inline void to_json(nlohmann::json &json, Spring const &in_value) {
   VRMC::WriteField("center", json, in_value.center, static_cast<uint32_t>(0));
 }
 inline void to_json(nlohmann::json &json, HumanBones const &in_value) {
-  VRMC::WriteField("hips", json, in_value.hips);
-  VRMC::WriteField("spine", json, in_value.spine);
-  VRMC::WriteField("chest", json, in_value.chest);
-  VRMC::WriteField("upperChest", json, in_value.upperChest);
-  VRMC::WriteField("neck", json, in_value.neck);
-  VRMC::WriteField("head", json, in_value.head);
-  VRMC::WriteField("leftEye", json, in_value.leftEye);
-  VRMC::WriteField("rightEye", json, in_value.rightEye);
-  VRMC::WriteField("jaw", json, in_value.jaw);
-  VRMC::WriteField("leftUpperLeg", json, in_value.leftUpperLeg);
-  VRMC::WriteField("leftLowerLeg", json, in_value.leftLowerLeg);
-  VRMC::WriteField("leftFoot", json, in_value.leftFoot);
-  VRMC::WriteField("leftToes", json, in_value.leftToes);
-  VRMC::WriteField("rightUpperLeg", json, in_value.rightUpperLeg);
-  VRMC::WriteField("rightLowerLeg", json, in_value.rightLowerLeg);
-  VRMC::WriteField("rightFoot", json, in_value.rightFoot);
-  VRMC::WriteField("rightToes", json, in_value.rightToes);
-  VRMC::WriteField("leftShoulder", json, in_value.leftShoulder);
-  VRMC::WriteField("leftUpperArm", json, in_value.leftUpperArm);
-  VRMC::WriteField("leftLowerArm", json, in_value.leftLowerArm);
-  VRMC::WriteField("leftHand", json, in_value.leftHand);
-  VRMC::WriteField("rightShoulder", json, in_value.rightShoulder);
-  VRMC::WriteField("rightUpperArm", json, in_value.rightUpperArm);
-  VRMC::WriteField("rightLowerArm", json, in_value.rightLowerArm);
-  VRMC::WriteField("rightHand", json, in_value.rightHand);
-  VRMC::WriteField("leftThumbProximal", json, in_value.leftThumbProximal);
-  VRMC::WriteField("leftThumbIntermediate", json,
-                   in_value.leftThumbIntermediate);
-  VRMC::WriteField("leftThumbDistal", json, in_value.leftThumbDistal);
-  VRMC::WriteField("leftIndexProximal", json, in_value.leftIndexProximal);
-  VRMC::WriteField("leftIndexIntermediate", json,
-                   in_value.leftIndexIntermediate);
-  VRMC::WriteField("leftIndexDistal", json, in_value.leftIndexDistal);
-  VRMC::WriteField("leftMiddleProximal", json, in_value.leftMiddleProximal);
-  VRMC::WriteField("leftMiddleIntermediate", json,
-                   in_value.leftMiddleIntermediate);
-  VRMC::WriteField("leftMiddleDistal", json, in_value.leftMiddleDistal);
-  VRMC::WriteField("leftRingProximal", json, in_value.leftRingProximal);
-  VRMC::WriteField("leftRingIntermediate", json, in_value.leftRingIntermediate);
-  VRMC::WriteField("leftRingDistal", json, in_value.leftRingDistal);
-  VRMC::WriteField("leftLittleProximal", json, in_value.leftLittleProximal);
-  VRMC::WriteField("leftLittleIntermediate", json,
-                   in_value.leftLittleIntermediate);
-  VRMC::WriteField("leftLittleDistal", json, in_value.leftLittleDistal);
-  VRMC::WriteField("rightThumbProximal", json, in_value.rightThumbProximal);
-  VRMC::WriteField("rightThumbIntermediate", json,
-                   in_value.rightThumbIntermediate);
-  VRMC::WriteField("rightThumbDistal", json, in_value.rightThumbDistal);
-  VRMC::WriteField("rightIndexProximal", json, in_value.rightIndexProximal);
-  VRMC::WriteField("rightIndexIntermediate", json,
-                   in_value.rightIndexIntermediate);
-  VRMC::WriteField("rightIndexDistal", json, in_value.rightIndexDistal);
-  VRMC::WriteField("rightMiddleProximal", json, in_value.rightMiddleProximal);
-  VRMC::WriteField("rightMiddleIntermediate", json,
-                   in_value.rightMiddleIntermediate);
-  VRMC::WriteField("rightMiddleDistal", json, in_value.rightMiddleDistal);
-  VRMC::WriteField("rightRingProximal", json, in_value.rightRingProximal);
-  VRMC::WriteField("rightRingIntermediate", json,
-                   in_value.rightRingIntermediate);
-  VRMC::WriteField("rightRingDistal", json, in_value.rightRingDistal);
-  VRMC::WriteField("rightLittleProximal", json, in_value.rightLittleProximal);
-  VRMC::WriteField("rightLittleIntermediate", json,
-                   in_value.rightLittleIntermediate);
-  VRMC::WriteField("rightLittleDistal", json, in_value.rightLittleDistal);
+if (in_value.hips.node != 0U) VRMC::WriteField("hips", json, in_value.hips);
+if (in_value.spine.node != 0U) VRMC::WriteField("spine", json, in_value.spine);
+if (in_value.chest.node != 0U) VRMC::WriteField("chest", json, in_value.chest);
+if (in_value.upperChest.node != 0U) VRMC::WriteField("upperChest", json, in_value.upperChest);
+if (in_value.neck.node != 0U) VRMC::WriteField("neck", json, in_value.neck);
+if (in_value.head.node != 0U) VRMC::WriteField("head", json, in_value.head);
+if (in_value.leftEye.node != 0U) VRMC::WriteField("leftEye", json, in_value.leftEye);
+if (in_value.rightEye.node != 0U) VRMC::WriteField("rightEye", json, in_value.rightEye);
+if (in_value.jaw.node != 0U) VRMC::WriteField("jaw", json, in_value.jaw);
+if (in_value.leftUpperLeg.node != 0U) VRMC::WriteField("leftUpperLeg", json, in_value.leftUpperLeg);
+if (in_value.leftLowerLeg.node != 0U) VRMC::WriteField("leftLowerLeg", json, in_value.leftLowerLeg);
+if (in_value.leftFoot.node != 0U) VRMC::WriteField("leftFoot", json, in_value.leftFoot);
+if (in_value.leftToes.node != 0U) VRMC::WriteField("leftToes", json, in_value.leftToes);
+if (in_value.rightUpperLeg.node != 0U) VRMC::WriteField("rightUpperLeg", json, in_value.rightUpperLeg);
+if (in_value.rightLowerLeg.node != 0U) VRMC::WriteField("rightLowerLeg", json, in_value.rightLowerLeg);
+if (in_value.rightFoot.node != 0U) VRMC::WriteField("rightFoot", json, in_value.rightFoot);
+if (in_value.rightToes.node != 0U) VRMC::WriteField("rightToes", json, in_value.rightToes);
+if (in_value.leftShoulder.node != 0U) VRMC::WriteField("leftShoulder", json, in_value.leftShoulder);
+if (in_value.leftUpperArm.node != 0U) VRMC::WriteField("leftUpperArm", json, in_value.leftUpperArm);
+if (in_value.leftLowerArm.node != 0U) VRMC::WriteField("leftLowerArm", json, in_value.leftLowerArm);
+if (in_value.leftHand.node != 0U) VRMC::WriteField("leftHand", json, in_value.leftHand);
+if (in_value.rightShoulder.node != 0U) VRMC::WriteField("rightShoulder", json, in_value.rightShoulder);
+if (in_value.rightUpperArm.node != 0U) VRMC::WriteField("rightUpperArm", json, in_value.rightUpperArm);
+if (in_value.rightLowerArm.node != 0U) VRMC::WriteField("rightLowerArm", json, in_value.rightLowerArm);
+if (in_value.rightHand.node != 0U) VRMC::WriteField("rightHand", json, in_value.rightHand);
+if (in_value.leftThumbMetacarpal.node != 0U) VRMC::WriteField("leftThumbMetacarpal", json, in_value.leftThumbMetacarpal);
+if (in_value.leftThumbProximal.node != 0U) VRMC::WriteField("leftThumbProximal", json, in_value.leftThumbProximal);
+if (in_value.leftThumbDistal.node != 0U) VRMC::WriteField("leftThumbDistal", json, in_value.leftThumbDistal);
+if (in_value.leftIndexProximal.node != 0U) VRMC::WriteField("leftIndexProximal", json, in_value.leftIndexProximal);
+if (in_value.leftIndexIntermediate.node != 0U) VRMC::WriteField("leftIndexIntermediate", json, in_value.leftIndexIntermediate);
+if (in_value.leftIndexDistal.node != 0U) VRMC::WriteField("leftIndexDistal", json, in_value.leftIndexDistal);
+if (in_value.leftMiddleProximal.node != 0U) VRMC::WriteField("leftMiddleProximal", json, in_value.leftMiddleProximal);
+if (in_value.leftMiddleIntermediate.node != 0U) VRMC::WriteField("leftMiddleIntermediate", json, in_value.leftMiddleIntermediate);
+if (in_value.leftMiddleDistal.node != 0U) VRMC::WriteField("leftMiddleDistal", json, in_value.leftMiddleDistal);
+if (in_value.leftRingProximal.node != 0U) VRMC::WriteField("leftRingProximal", json, in_value.leftRingProximal);
+if (in_value.leftRingIntermediate.node != 0U) VRMC::WriteField("leftRingIntermediate", json, in_value.leftRingIntermediate);
+if (in_value.leftRingDistal.node != 0U) VRMC::WriteField("leftRingDistal", json, in_value.leftRingDistal);
+if (in_value.leftLittleProximal.node != 0U) VRMC::WriteField("leftLittleProximal", json, in_value.leftLittleProximal);
+if (in_value.leftLittleIntermediate.node != 0U) VRMC::WriteField("leftLittleIntermediate", json, in_value.leftLittleIntermediate);
+if (in_value.leftLittleDistal.node != 0U) VRMC::WriteField("leftLittleDistal", json, in_value.leftLittleDistal);
+if (in_value.rightThumbMetacarpal.node != 0U) VRMC::WriteField("rightThumbMetacarpal", json, in_value.rightThumbMetacarpal);
+if (in_value.rightThumbProximal.node != 0U) VRMC::WriteField("rightThumbProximal", json, in_value.rightThumbProximal);
+if (in_value.rightThumbDistal.node != 0U) VRMC::WriteField("rightThumbDistal", json, in_value.rightThumbDistal);
+if (in_value.rightIndexProximal.node != 0U) VRMC::WriteField("rightIndexProximal", json, in_value.rightIndexProximal);
+if (in_value.rightIndexIntermediate.node != 0U) VRMC::WriteField("rightIndexIntermediate", json, in_value.rightIndexIntermediate);
+if (in_value.rightIndexDistal.node != 0U) VRMC::WriteField("rightIndexDistal", json, in_value.rightIndexDistal);
+if (in_value.rightMiddleProximal.node != 0U) VRMC::WriteField("rightMiddleProximal", json, in_value.rightMiddleProximal);
+if (in_value.rightMiddleIntermediate.node != 0U) VRMC::WriteField("rightMiddleIntermediate", json, in_value.rightMiddleIntermediate);
+if (in_value.rightMiddleDistal.node != 0U) VRMC::WriteField("rightMiddleDistal", json, in_value.rightMiddleDistal);
+if (in_value.rightRingProximal.node != 0U) VRMC::WriteField("rightRingProximal", json, in_value.rightRingProximal);
+if (in_value.rightRingIntermediate.node != 0U) VRMC::WriteField("rightRingIntermediate", json, in_value.rightRingIntermediate);
+if (in_value.rightRingDistal.node != 0U) VRMC::WriteField("rightRingDistal", json, in_value.rightRingDistal);
+if (in_value.rightLittleProximal.node != 0U) VRMC::WriteField("rightLittleProximal", json, in_value.rightLittleProximal);
+if (in_value.rightLittleIntermediate.node != 0U) VRMC::WriteField("rightLittleIntermediate", json, in_value.rightLittleIntermediate);
+if (in_value.rightLittleDistal.node != 0U) VRMC::WriteField("rightLittleDistal", json, in_value.rightLittleDistal);
+  // VRMC::WriteField("hips", json, in_value.hips);
+  // VRMC::WriteField("spine", json, in_value.spine);
+  // VRMC::WriteField("chest", json, in_value.chest);
+  // VRMC::WriteField("upperChest", json, in_value.upperChest);
+  // VRMC::WriteField("neck", json, in_value.neck);
+  // VRMC::WriteField("head", json, in_value.head);
+  // VRMC::WriteField("leftEye", json, in_value.leftEye);
+  // VRMC::WriteField("rightEye", json, in_value.rightEye);
+  // VRMC::WriteField("jaw", json, in_value.jaw);
+  // VRMC::WriteField("leftUpperLeg", json, in_value.leftUpperLeg);
+  // VRMC::WriteField("leftLowerLeg", json, in_value.leftLowerLeg);
+  // VRMC::WriteField("leftFoot", json, in_value.leftFoot);
+  // VRMC::WriteField("leftToes", json, in_value.leftToes);
+  // VRMC::WriteField("rightUpperLeg", json, in_value.rightUpperLeg);
+  // VRMC::WriteField("rightLowerLeg", json, in_value.rightLowerLeg);
+  // VRMC::WriteField("rightFoot", json, in_value.rightFoot);
+  // VRMC::WriteField("rightToes", json, in_value.rightToes);
+  // VRMC::WriteField("leftShoulder", json, in_value.leftShoulder);
+  // VRMC::WriteField("leftUpperArm", json, in_value.leftUpperArm);
+  // VRMC::WriteField("leftLowerArm", json, in_value.leftLowerArm);
+  // VRMC::WriteField("leftHand", json, in_value.leftHand);
+  // VRMC::WriteField("rightShoulder", json, in_value.rightShoulder);
+  // VRMC::WriteField("rightUpperArm", json, in_value.rightUpperArm);
+  // VRMC::WriteField("rightLowerArm", json, in_value.rightLowerArm);
+  // VRMC::WriteField("rightHand", json, in_value.rightHand);
+  // VRMC::WriteField("leftThumbMetacarpal", json, in_value.leftThumbMetacarpal);
+  // VRMC::WriteField("leftThumbProximal", json,
+  //                  in_value.leftThumbProximal);
+  // VRMC::WriteField("leftThumbDistal", json, in_value.leftThumbDistal);
+  // VRMC::WriteField("leftIndexProximal", json, in_value.leftIndexProximal);
+  // VRMC::WriteField("leftIndexIntermediate", json,
+  //                  in_value.leftIndexIntermediate);
+  // VRMC::WriteField("leftIndexDistal", json, in_value.leftIndexDistal);
+  // VRMC::WriteField("leftMiddleProximal", json, in_value.leftMiddleProximal);
+  // VRMC::WriteField("leftMiddleIntermediate", json,
+  //                  in_value.leftMiddleIntermediate);
+  // VRMC::WriteField("leftMiddleDistal", json, in_value.leftMiddleDistal);
+  // VRMC::WriteField("leftRingProximal", json, in_value.leftRingProximal);
+  // VRMC::WriteField("leftRingIntermediate", json, in_value.leftRingIntermediate);
+  // VRMC::WriteField("leftRingDistal", json, in_value.leftRingDistal);
+  // VRMC::WriteField("leftLittleProximal", json, in_value.leftLittleProximal);
+  // VRMC::WriteField("leftLittleIntermediate", json,
+  //                  in_value.leftLittleIntermediate);
+  // VRMC::WriteField("leftLittleDistal", json, in_value.leftLittleDistal);
+  // VRMC::WriteField("rightThumbMetacarpal", json, in_value.rightThumbMetacarpal);
+  // VRMC::WriteField("rightThumbProximal", json,
+  //                  in_value.rightThumbProximal);
+  // VRMC::WriteField("rightThumbDistal", json, in_value.rightThumbDistal);
+  // VRMC::WriteField("rightIndexProximal", json, in_value.rightIndexProximal);
+  // VRMC::WriteField("rightIndexIntermediate", json,
+  //                  in_value.rightIndexIntermediate);
+  // VRMC::WriteField("rightIndexDistal", json, in_value.rightIndexDistal);
+  // VRMC::WriteField("rightMiddleProximal", json, in_value.rightMiddleProximal);
+  // VRMC::WriteField("rightMiddleIntermediate", json,
+  //                  in_value.rightMiddleIntermediate);
+  // VRMC::WriteField("rightMiddleDistal", json, in_value.rightMiddleDistal);
+  // VRMC::WriteField("rightRingProximal", json, in_value.rightRingProximal);
+  // VRMC::WriteField("rightRingIntermediate", json,
+  //                  in_value.rightRingIntermediate);
+  // VRMC::WriteField("rightRingDistal", json, in_value.rightRingDistal);
+  // VRMC::WriteField("rightLittleProximal", json, in_value.rightLittleProximal);
+  // VRMC::WriteField("rightLittleIntermediate", json,
+  //                  in_value.rightLittleIntermediate);
+  // VRMC::WriteField("rightLittleDistal", json, in_value.rightLittleDistal);
 }
 inline void to_json(nlohmann::json &json, Constraint const &in_value) {
   VRMC::WriteField("roll", json, in_value.roll);
@@ -2278,10 +2485,10 @@ inline void from_json(nlohmann::json const &json, HumanBones &out_value) {
   VRMC::ReadRequiredField("rightUpperArm", json, out_value.rightUpperArm);
   VRMC::ReadRequiredField("rightLowerArm", json, out_value.rightLowerArm);
   VRMC::ReadRequiredField("rightHand", json, out_value.rightHand);
+  VRMC::ReadOptionalField("leftThumbMetacarpal", json,
+                          out_value.leftThumbMetacarpal);
   VRMC::ReadOptionalField("leftThumbProximal", json,
                           out_value.leftThumbProximal);
-  VRMC::ReadOptionalField("leftThumbIntermediate", json,
-                          out_value.leftThumbIntermediate);
   VRMC::ReadOptionalField("leftThumbDistal", json, out_value.leftThumbDistal);
   VRMC::ReadOptionalField("leftIndexProximal", json,
                           out_value.leftIndexProximal);
@@ -2302,10 +2509,10 @@ inline void from_json(nlohmann::json const &json, HumanBones &out_value) {
   VRMC::ReadOptionalField("leftLittleIntermediate", json,
                           out_value.leftLittleIntermediate);
   VRMC::ReadOptionalField("leftLittleDistal", json, out_value.leftLittleDistal);
+  VRMC::ReadOptionalField("rightThumbMetacarpal", json,
+                          out_value.rightThumbMetacarpal);
   VRMC::ReadOptionalField("rightThumbProximal", json,
                           out_value.rightThumbProximal);
-  VRMC::ReadOptionalField("rightThumbIntermediate", json,
-                          out_value.rightThumbIntermediate);
   VRMC::ReadOptionalField("rightThumbDistal", json, out_value.rightThumbDistal);
   VRMC::ReadOptionalField("rightIndexProximal", json,
                           out_value.rightIndexProximal);
@@ -2461,6 +2668,21 @@ inline void from_json(nlohmann::json const &json, Vrm &out_value) {
   VRMC::ReadOptionalField("lookAt", json, out_value.lookAt);
   VRMC::ReadOptionalField("expressions", json, out_value.expressions);
 }
+
+inline void to_json(nlohmann::json &json, Vrma const &in_value) {
+  VRMC::WriteField("specVersion", json, in_value.specVersion, {});
+  VRMC::WriteField("humanoid", json, in_value.humanoid);
+  VRMC::WriteField("lookAt", json, in_value.lookAt);
+  // VRMC::WriteField("expressions", json, in_value.expressions);
+}
+
+inline void from_json(nlohmann::json const &json, Vrma &out_value) {
+  VRMC::ReadOptionalField("specVersion", json, out_value.specVersion);
+  VRMC::ReadRequiredField("humanoid", json, out_value.humanoid);
+  VRMC::ReadOptionalField("lookAt", json, out_value.lookAt);
+  // VRMC::ReadOptionalField("expressions", json, out_value.expressions);
+}
+
 } // namespace VRMC_VRM_1_0
 #endif
 
